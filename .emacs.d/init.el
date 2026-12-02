@@ -14,13 +14,12 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(evil-undo-system 'undo-redo)
- '(org-agenda-files '("/home/lv/org/learning.org"))
+ '(org-agenda-files '("~/org/work.org"))
  '(org-clock-into-drawer "CLOCKING")
  '(org-log-into-drawer t)
  '(org-modules
-   '(ol-bbdb ol-bibtex ol-docview ol-doi ol-eww ol-gnus org-habit ol-info
-	     ol-irc ol-mhe ol-rmail ol-w3m))
- '(package-selected-packages '(evil evil-org magit org org-roam)))
+   '(ol-bbdb ol-bibtex ol-docview ol-doi ol-eww ol-gnus org-habit ol-info ol-irc ol-mhe ol-rmail ol-w3m))
+ '(package-selected-packages '(evil evil-org magit org org-roam which-key)))
 
 ;; Face settings saved through Customize (currently none).
 (custom-set-faces
@@ -49,14 +48,15 @@ Run this from a clean Emacs process before opening an Org file."
 ;;; Keys and hints
 
 ;; Show available commands after prefix keys such as Space or C-c.
-(which-key-mode 1)
-
-;; Name the Space leader groups shown by which-key.
-(which-key-add-key-based-replacements
- "SPC b" "buffer"
- "SPC f" "file"
- "SPC h" "help"
- "SPC h r" "reload")
+;; which-key is built in only from Emacs 30; older Emacs installs it from ELPA.
+(when (fboundp 'which-key-mode)
+  (which-key-mode 1)
+  ;; Name the Space leader groups shown by which-key.
+  (which-key-add-key-based-replacements
+   "SPC b" "buffer"
+   "SPC f" "file"
+   "SPC h" "help"
+   "SPC h r" "reload"))
 
 (defun my/reload-init-file ()
   "Reload the current Emacs init file."
