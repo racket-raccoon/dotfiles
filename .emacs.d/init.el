@@ -115,6 +115,12 @@ Run this from a clean Emacs process before opening an Org file."
 
 ;;; Files, completion, and interface
 
+;; Use a built-in dark theme.
+(load-theme 'wombat t)
+
+;; Start in *scratch* instead of showing the welcome screen.
+(setq inhibit-startup-screen t)
+
 ;; Remember recently opened files for the Space f r shortcut.
 (recentf-mode 1)
 
